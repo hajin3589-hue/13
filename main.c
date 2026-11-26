@@ -1,29 +1,35 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+struct Book
+{
+    int number;
+    char title[32];
+};
 
 int main(void)
 {
-    char *pc = NULL;
-    int i = 0;
+    struct Book *p;
 
-    pc = (char *)malloc(100 * sizeof(char));
+    p = (struct Book *)malloc(2 * sizeof(struct Book));
 
-    if (pc == NULL)
+    if (p == NULL)
     {
-        printf("Memory allocation failed\n");
-        exit(1);
+        printf("memory allocation error!\n");
+        return -1;
     }
 
-    for (i=0; i<26; i++)
-    {
-        pc[i] = 'a' + i;
-    }
+    p->number = 1;
+    strcpy(p->title, "C Programming");
 
-    pc[i] = 0;
+    (p+1)->number = 2;
+    strcpy((p+1)->title, "Electronics");
 
-    printf("%s\n", pc);
+    printf("Book 1 : %i, %s\n", p->number, p->title);
+    printf("Book 2 : %i, %s\n", (p+1)->number, (p+1)->title);
 
-    free(pc);
+    free(p);
 
     return 0;
 }
